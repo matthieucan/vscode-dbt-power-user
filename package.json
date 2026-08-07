@@ -56,47 +56,15 @@
     ],
     "configuration": [
       {
-        "title": "Altimate AI",
+        "title": "dbt Power User",
         "properties": {
-          "dbt.enableMcpDataSourceQueryTools": {
-            "type": "boolean",
-            "description": "Enable data source query tools (EXECUTE_SQL_WITH_LIMIT and GET_COLUMN_VALUES)",
-            "default": false
-          },
-          "dbt.mcpSslCertKeyPath": {
-            "type": "string",
-            "description": "Path to the SSL certificate key file for MCP server",
-            "displayName": "MCP Server SSL Certificate Key Path",
-            "default": ""
-          },
-          "dbt.mcpSslCertPath": {
-            "type": "string",
-            "description": "Path to the SSL certificate file for MCP server",
-            "displayName": "MCP Server SSL Certificate Path",
-            "default": ""
-          },
           "dbt.enableNewLineagePanel": {
             "type": "boolean",
             "description": "Enable the new lineage panel in dbt."
           },
-          "dbt.enableCollaboration": {
-            "type": "boolean",
-            "description": "Enable dbt docs collaboration.",
-            "default": true
-          },
           "dbt.showChangelogOnUpdate": {
             "type": "boolean",
             "description": "Show the What's New page automatically after the extension updates to a new minor or major version.",
-            "default": true
-          },
-          "dbt.disableQueryHistory": {
-            "type": "boolean",
-            "description": "Disable Query history and bookmarks",
-            "default": false
-          },
-          "dbt.enableNotebooks": {
-            "type": "boolean",
-            "description": "Enable Altimate notebooks feature",
             "default": true
           },
           "dbt.lineage.showSelectEdges": {
@@ -118,12 +86,7 @@
             "type": "boolean",
             "description": "Install dbt deps on project initialization",
             "default": true
-          }
-        }
-      },
-      {
-        "title": "dbt Power User",
-        "properties": {
+          },
           "dbt.unquotedCaseInsensitiveIdentifierRegex": {
             "type": "string",
             "markdownDescription": "Regex to identify unquoted identifiers. Example: `^([_A-Z]+[_A-Z0-9$]*)$`"
@@ -191,12 +154,6 @@
               "Solarized Dark",
               "Monokai"
             ]
-          },
-          "dbt.conversationsPollingInterval": {
-            "type": "integer",
-            "description": "Polling interval to fetch latest conversations (in seconds)",
-            "default": 900,
-            "minimum": 30
           },
           "dbt.queryTemplate": {
             "type": "string",
