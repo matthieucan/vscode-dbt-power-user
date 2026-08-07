@@ -1291,8 +1291,7 @@
   },
   "extensionDependencies": [
     "samuelcolvin.jinjahtml",
-    "ms-python.python",
-    "altimateai.vscode-altimate-mcp-server"
+    "ms-python.python"
   ],
   "dependencies": {
     "@altimateai/dbt-integration": "^0.3.8",

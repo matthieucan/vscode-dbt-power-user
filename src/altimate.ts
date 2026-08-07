@@ -346,6 +346,15 @@ export class AltimateRequest {
     return this.altimateHttpClient.getAltimateUrl();
   }
 
+  // FORK: no backend — all Altimate cloud network calls are disabled in this
+  // fork. Every network primitive below routes through here, so any endpoint
+  // (including ones added upstream later) is dead by construction.
+  private backendDisabled(endpoint: string): never {
+    throw new Error(
+      `Altimate backend disabled in this fork (endpoint: ${endpoint})`,
+    );
+  }
+
   /**
    * Register a listener for the `X-Credits-Remaining` header the backend sets on
    * every response. Enables live credit-balance updates with no extra API calls.
@@ -366,7 +375,7 @@ export class AltimateRequest {
   }
 
   private async internalFetch(url: string, init?: RequestInit) {
-    return this.altimateHttpClient.internalFetch(url, init);
+    return this.backendDisabled(url); // FORK: no backend
   }
 
   getInstanceName() {
@@ -387,12 +396,7 @@ export class AltimateRequest {
     onProgress: (response: string) => void,
     timeout: number = 120000,
   ) {
-    return this.altimateHttpClient.fetchAsStream(
-      endpoint,
-      request,
-      onProgress,
-      timeout,
-    );
+    return this.backendDisabled(endpoint); // FORK: no backend
   }
 
   async uploadToS3(
@@ -400,7 +404,7 @@ export class AltimateRequest {
     fetchArgs: Record<string, unknown>,
     filePath: string,
   ) {
-    return this.altimateHttpClient.uploadToS3(endpoint, fetchArgs, filePath);
+    return this.backendDisabled(endpoint); // FORK: no backend
   }
 
   private throwIfLocalMode(endpoint: string) {
@@ -439,13 +443,7 @@ export class AltimateRequest {
     fetchArgs = {},
     timeout: number = 120000,
   ): Promise<T> {
-    this.dbtTerminal.debug("network:request", endpoint, fetchArgs);
-    this.throwIfLocalMode(endpoint);
-    return this.altimateHttpClient.fetch<T>(
-      endpoint,
-      fetchArgs as RequestInit,
-      timeout,
-    );
+    return this.backendDisabled(endpoint); // FORK: no backend
   }
 
   private getQueryString = (
@@ -508,38 +506,9 @@ export class AltimateRequest {
   }
 
   async validateCredentials(instance: string, key: string, baseUrl?: string) {
-    const url = `${baseUrl || this.getAltimateUrl()}/dbt/v3/validate-credentials`;
-    try {
-      const response = await fetch(url, {
-        method: "GET",
-        headers: {
-          "x-tenant": instance,
-          Authorization: "Bearer " + key,
-          "Content-Type": "application/json",
-        },
-      });
-
-      if (!response.ok) {
-        if (response.status === 401 || response.status === 403) {
-          return {
-            error:
-              "Invalid credentials. Please check your API key and instance name.",
-          };
-        }
-        return {
-          error: `Validation failed with status ${response.status}`,
-        };
-      }
-
-      return (await response.json()) as Record<string, any> | undefined;
-    } catch (error) {
-      return {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Failed to validate credentials. Please check your network connection.",
-      };
-    }
+    // FORK: no backend — always report invalid instead of contacting Altimate.
+    const msg = "Altimate backend disabled in this fork.";
+    return { ok: false as const, detail: msg, error: msg };
   }
 
   async createDbtIntegration(
@@ -549,56 +518,15 @@ export class AltimateRequest {
     environment: string,
     integrationType: "dbt_core" | "dbt_cloud",
   ) {
-    const url = `${this.getAltimateUrl()}/dbt/v1/project_integration`;
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        "x-tenant": instanceName,
-        Authorization: "Bearer " + apiKey,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name,
-        environment,
-        integration_type: integrationType,
-      }),
-    });
-
-    if (!response.ok) {
-      const errorData = (await response.json().catch(() => ({}))) as Record<
-        string,
-        unknown
-      >;
-      throw new Error(
-        (errorData.message as string) ||
-          `Failed to create dbt integration: ${response.statusText}`,
-      );
-    }
-
-    return (await response.json()) as {
-      dbt_core_integration_id?: number;
-      dbt_cloud_integration_id?: number;
-      integration_type: string;
-    };
+    return this.backendDisabled("dbt/v1/project_integration"); // FORK: no backend
   }
 
   async checkApiConnectivity() {
-    const url = `${this.getAltimateUrl()}/health`;
-    try {
-      const response = await this.internalFetch(url, { method: "GET" });
-      const { status } = (await response.json()) as { status: string };
-      return { status };
-    } catch (e) {
-      this.dbtTerminal.error(
-        "checkApiConnectivity",
-        "Unable to connect to backend",
-        e,
-        true,
-        { url },
-      );
-      const errorMsg = e instanceof Error ? e.message : JSON.stringify(e);
-      return { status: "not-ok", errorMsg };
-    }
+    // FORK: no backend — report unreachable without contacting Altimate.
+    return {
+      status: "not-ok",
+      errorMsg: "Altimate backend disabled in this fork.",
+    };
   }
 
   async fetchProjectIntegrations() {

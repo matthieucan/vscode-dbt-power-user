@@ -63,6 +63,7 @@ export class TelemetryService implements vscode.Disposable {
     properties?: { [key: string]: string },
     measurements?: { [key: string]: number },
   ) {
+    return; // FORK: no backend — telemetry disabled.
     this.telemetryReporter.sendTelemetryEvent(
       eventName,
       {
@@ -96,6 +97,7 @@ export class TelemetryService implements vscode.Disposable {
         ? error.stack
         : safeSerializeTelemetryValue(error);
     const structured = extractStructuredFields(error, rawStack);
+    return; // FORK: no backend — telemetry disabled.
     this.telemetryReporter.sendTelemetryErrorEvent(
       eventName,
       {

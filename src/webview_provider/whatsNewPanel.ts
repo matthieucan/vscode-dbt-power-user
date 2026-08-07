@@ -1,6 +1,5 @@
 import { DBTTerminal } from "@altimateai/dbt-integration";
 import { inject } from "inversify";
-import fetch from "node-fetch";
 import { Uri, ViewColumn, WebviewPanel, window, workspace } from "vscode";
 import { AltimateRequest } from "../altimate";
 import { DBTProjectContainer } from "../dbt_client/dbtProjectContainer";
@@ -55,7 +54,8 @@ const WHATS_NEW_FEED_URL = "https://altimate.ai/changelog.rss.xml";
 // Bound the feed fetch so a stalled endpoint can't hang the panel — on timeout
 // we abort and fall back to the cached manifest.
 const FEED_FETCH_TIMEOUT_MS = 10_000;
-const CHANGELOG_BASE_URL = "https://altimate.ai/changelog?utm_source=dbt-power-user&utm_medium=extension";
+const CHANGELOG_BASE_URL =
+  "https://altimate.ai/changelog?utm_source=dbt-power-user&utm_medium=extension";
 const PRODUCT_SLUG = "dbt-power-user";
 
 // globalState keys
@@ -333,48 +333,13 @@ export class WhatsNewPanel extends AltimateWebviewProvider {
   }
 
   private async fetchManifest(): Promise<WhatsNewManifest> {
-    const version = this.dbtProjectContainer.extensionVersion;
-    const url = WHATS_NEW_FEED_URL;
-
-    this.dbtTerminal.debug(
-      "whatsNew:fetchManifest",
-      `Fetching What's New feed from ${url}`,
-    );
-
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), FEED_FETCH_TIMEOUT_MS);
-    try {
-      const response = await fetch(url, {
-        headers: { Accept: "application/rss+xml, application/xml, text/xml" },
-        signal: controller.signal,
-      });
-      if (!response.ok) {
-        throw new Error(`Feed request failed with ${response.status}`);
-      }
-      const manifest = this.parseFeed(await response.text(), version);
-      this.dbtTerminal.debug(
-        "whatsNew:fetchManifest",
-        `Parsed ${manifest.items.length} ${PRODUCT_SLUG} entries from the feed`,
-      );
-      this.dbtProjectContainer.setToGlobalState(MANIFEST_CACHE_KEY, manifest);
-      return manifest;
-    } catch (error) {
-      const detail = error instanceof Error ? error.message : String(error);
-      this.dbtTerminal.warn(
-        "whatsNew:fetchManifest",
-        `Failed to fetch What's New feed from ${url}: ${detail}`,
-      );
-      // Offline / endpoint down: fall back to the last successfully fetched
-      // manifest so the panel still renders something useful.
-      const cached = this.dbtProjectContainer.getFromGlobalState(
-        MANIFEST_CACHE_KEY,
-      ) as WhatsNewManifest | undefined;
-      if (cached) {
-        return cached;
-      }
-      throw error;
-    } finally {
-      clearTimeout(timeout);
-    }
+    // FORK: no backend — don't fetch Altimate's changelog feed.
+    return {
+      product: PRODUCT_SLUG,
+      version: this.dbtProjectContainer.extensionVersion,
+      generated_at: "",
+      base_url: "",
+      items: [],
+    };
   }
 }
