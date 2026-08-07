@@ -40,27 +40,6 @@
   ],
   "main": "./dist/extension",
   "contributes": {
-    "notebookRenderer": [
-      {
-        "id": "altimate-notebook-perspective-renderer",
-        "displayName": "Altimate Notebook Perspective Renderer",
-        "entrypoint": "./webview_panels/dist/assets/renderer.js",
-        "mimeTypes": [
-          "application/perspective-json"
-        ]
-      }
-    ],
-    "notebooks": [
-      {
-        "type": "datapilot-notebook",
-        "displayName": "Altimate Notebook",
-        "selector": [
-          {
-            "filenamePattern": "*.notebook"
-          }
-        ]
-      }
-    ],
     "snippets": [
       {
         "language": "jinja-sql",
@@ -79,30 +58,6 @@
       {
         "title": "Altimate AI",
         "properties": {
-          "dbt.altimateAiKey": {
-            "type": "string",
-            "displayName": "Altimate AI API Key",
-            "markdownDescription": "Needed for features that require backend support. Sign up for a free Altimate AI account [here](https://app.myaltimate.com/register). API Key can be copied from Altimate AI UI (navigate to Settings->API Key)"
-          },
-          "dbt.altimateUrl": {
-            "type": "string",
-            "displayName": "Altimate API endpoint",
-            "description": "Select Altimate API endpoint",
-            "enum": [
-              "https://api.myaltimate.com",
-              "https://api.getaltimate.com"
-            ],
-            "enumDescriptions": [
-              "Community, Pro or Team Plan",
-              "Enterprise Plan"
-            ],
-            "default": "https://api.myaltimate.com"
-          },
-          "dbt.altimateInstanceName": {
-            "type": "string",
-            "displayName": "Altimate AI Instance Name",
-            "markdownDescription": "Needed for features that require backend support. Sign up for a free Altimate AI account [here](https://app.myaltimate.com/register). If your Altimate AI instance URL is https://betatest.app.myaltimate.com/, The instance name is betatest"
-          },
           "dbt.enableMcpDataSourceQueryTools": {
             "type": "boolean",
             "description": "Enable data source query tools (EXECUTE_SQL_WITH_LIMIT and GET_COLUMN_VALUES)",
@@ -434,17 +389,6 @@
         "category": "dbt Power User"
       },
       {
-        "command": "dbtPowerUser.resolveConversation",
-        "title": "Resolve",
-        "category": "dbt Power User"
-      },
-      {
-        "command": "dbtPowerUser.createConversation",
-        "title": "Publish",
-        "category": "dbt Power User",
-        "enablement": "!commentIsEmpty"
-      },
-      {
         "command": "dbtPowerUser.viewInDbtDocs",
         "title": "View in dbt docs",
         "category": "dbt Power User"
@@ -462,17 +406,6 @@
       {
         "command": "dbtPowerUser.createSqlFile",
         "title": "Create Power User SQL file"
-      },
-      {
-        "command": "dbtPowerUser.createAltimateNotebook",
-        "title": "Altimate notebook",
-        "enablement": "dbt.enableNotebooks == true"
-      },
-      {
-        "command": "dbtPowerUser.replyToConversation",
-        "title": "Reply",
-        "enablement": "!commentIsEmpty",
-        "category": "dbt Power User"
       },
       {
         "command": "dbtPowerUser.puQuickPick",
@@ -541,31 +474,10 @@
         "category": "dbt Power User"
       },
       {
-        "command": "dbtPowerUser.sqlToModel",
-        "title": "Convert to dbt Model",
-        "shortTitle": "Convert to dbt Model",
-        "category": "dbt Power User",
-        "icon": {
-          "light": "./media/images/preview-dbt-light.svg",
-          "dark": "./media/images/preview-dbt-dark.svg"
-        }
-      },
-      {
         "command": "dbtPowerUser.validateSql",
         "title": "Validate SQL",
         "category": "dbt Power User",
         "icon": "$(circuit-board)"
-      },
-      {
-        "command": "dbtPowerUser.altimateScan",
-        "title": "Project Healthcheck",
-        "category": "dbt Power User",
-        "icon": "$(circuit-board)"
-      },
-      {
-        "command": "dbtPowerUser.clearAltimateScanResults",
-        "category": "dbt Power User",
-        "title": "Clear Health Check Results"
       },
       {
         "command": "dbtPowerUser.bigqueryCostEstimate",
@@ -748,86 +660,15 @@
         "category": "dbt Power User"
       },
       {
-        "command": "dbtPowerUser.showAltimateNotebooksQuickPick",
-        "title": "Show Altimate Notebooks Quick Pick",
-        "category": "dbt Power User"
-      },
-      {
-        "command": "dbtPowerUser.showNotebookProfileQuery",
-        "title": "Profile this query",
-        "group": "notebooks@1"
-      },
-      {
-        "command": "dbtPowerUser.showNotebookTestSuggestions",
-        "title": "Get test suggestions",
-        "group": "notebooks@2"
-      },
-      {
-        "command": "dbtPowerUser.showNotebookGenerateBaseModelSql",
-        "title": "Generate dbt base model sql",
-        "group": "notebooks@3"
-      },
-      {
-        "command": "dbtPowerUser.showNotebookGenerateModelYaml",
-        "title": "Generate dbt model yaml",
-        "group": "notebooks@4"
-      },
-      {
-        "command": "dbtPowerUser.showNotebookGenerateModelCTE",
-        "title": "Generate dbt model CTE",
-        "group": "notebooks@5"
-      },
-      {
         "command": "dbtPowerUser.applyDeferConfig",
         "category": "dbt Power User",
         "title": "Apply defer configuration"
-      },
-      {
-        "command": "dbtPowerUser.askAltimateAboutSelection",
-        "category": "dbt Power User",
-        "title": "Ask Altimate About Selection"
-      },
-      {
-        "command": "dbtPowerUser.explainWithAltimate",
-        "category": "dbt Power User",
-        "title": "Explain with Altimate"
-      },
-      {
-        "command": "dbtPowerUser.optimizeWithAltimate",
-        "category": "dbt Power User",
-        "title": "Optimize with Altimate"
-      },
-      {
-        "command": "dbtPowerUser.changeWithAltimate",
-        "category": "dbt Power User",
-        "title": "Change with Altimate"
-      },
-      {
-        "command": "dbtPowerUser.translateWithAltimate",
-        "category": "dbt Power User",
-        "title": "Translate with Altimate"
-      },
-      {
-        "command": "dbtPowerUser.analyzeFileWithAltimate",
-        "category": "dbt Power User",
-        "title": "Analyze with Altimate"
-      },
-      {
-        "command": "dbtPowerUser.reviewCodeWithAltimate",
-        "category": "dbt Power User",
-        "title": "Review with Altimate"
       },
       {
         "command": "dbtPowerUser.explainTestFailure",
         "title": "Explain why this test failed",
         "category": "dbt Power User",
         "icon": "$(sparkle)"
-      },
-      {
-        "command": "dbtPowerUser.fixRunFailure",
-        "title": "Fix with Altimate Code",
-        "category": "dbt Power User",
-        "icon": "$(lightbulb)"
       }
     ],
     "keybindings": [
@@ -847,105 +688,6 @@
       "file/newFile": [
         {
           "command": "dbtPowerUser.createSqlFile"
-        },
-        {
-          "command": "dbtPowerUser.createAltimateNotebook",
-          "when": "dbt.enableNotebooks == true",
-          "group": "notebook"
-        }
-      ],
-      "comments/commentThread/title": [
-        {
-          "command": "dbtPowerUser.viewInDocEditor",
-          "group": "navigation",
-          "when": "commentController == altimate-conversations && (commentThread =~ /saved/) && commentThread =~ /description/"
-        },
-        {
-          "command": "dbtPowerUser.copyDbtDocsLink",
-          "group": "navigation",
-          "when": "commentController == altimate-conversations && (commentThread =~ /saved/)"
-        },
-        {
-          "command": "dbtPowerUser.viewInDbtDocs",
-          "group": "navigation",
-          "when": "commentController == altimate-conversations && (commentThread =~ /saved/)"
-        },
-        {
-          "command": "dbtPowerUser.resolveConversation",
-          "group": "inline",
-          "when": "commentController == altimate-conversations && !commentThreadIsEmpty && (commentThread =~ /saved/)"
-        }
-      ],
-      "comments/commentThread/context": [
-        {
-          "command": "dbtPowerUser.createConversation",
-          "group": "inline@1",
-          "when": "commentController == altimate-conversations && commentThreadIsEmpty"
-        },
-        {
-          "command": "dbtPowerUser.replyToConversation",
-          "group": "inline",
-          "when": "commentController == altimate-conversations && !commentThreadIsEmpty"
-        }
-      ],
-      "dbtPowerUser.notebooksSubmenu": [
-        {
-          "command": "dbtPowerUser.showNotebookProfileQuery",
-          "group": "notebooks@1"
-        },
-        {
-          "command": "dbtPowerUser.showNotebookTestSuggestions",
-          "group": "notebooks@2"
-        },
-        {
-          "command": "dbtPowerUser.showNotebookGenerateBaseModelSql",
-          "group": "notebooks@3"
-        },
-        {
-          "command": "dbtPowerUser.showNotebookGenerateModelYaml",
-          "group": "notebooks@4"
-        },
-        {
-          "command": "dbtPowerUser.showNotebookGenerateModelCTE",
-          "group": "notebooks@5"
-        }
-      ],
-      "dbtPowerUser.altimateCodeSubmenu": [
-        {
-          "command": "dbtPowerUser.askAltimateAboutSelection",
-          "group": "1@1",
-          "when": "editorHasSelection"
-        },
-        {
-          "command": "dbtPowerUser.explainWithAltimate",
-          "group": "1@2"
-        },
-        {
-          "command": "dbtPowerUser.optimizeWithAltimate",
-          "group": "1@3",
-          "when": "resourceLangId =~ /^sql$|^jinja-sql$/"
-        },
-        {
-          "command": "dbtPowerUser.changeWithAltimate",
-          "group": "1@4",
-          "when": "resourceLangId =~ /^sql$|^jinja-sql$/"
-        },
-        {
-          "command": "dbtPowerUser.translateWithAltimate",
-          "group": "1@5",
-          "when": "resourceLangId =~ /^sql$|^jinja-sql$/"
-        },
-        {
-          "command": "dbtPowerUser.reviewCodeWithAltimate",
-          "group": "2@1",
-          "when": "dbtPowerUser.fileHasGitChanges"
-        }
-      ],
-      "explorer/context": [
-        {
-          "command": "dbtPowerUser.analyzeFileWithAltimate",
-          "group": "altimate@1",
-          "when": "resourceLangId =~ /^sql$|^jinja-sql$|^yaml$|^jinja-yaml$/"
         }
       ],
       "editor/title": [
@@ -973,24 +715,9 @@
           "command": "dbtPowerUser.sqlQuickPick",
           "when": "resourceLangId =~ /^sql$|^jinja-sql$/",
           "group": "navigation@1"
-        },
-        {
-          "command": "dbtPowerUser.sqlToModel",
-          "when": "resourceLangId =~ /^sql$|^jinja-sql$/",
-          "group": "navigation@6"
         }
       ],
       "editor/context": [
-        {
-          "submenu": "dbtPowerUser.altimateCodeSubmenu",
-          "group": "altimate@1",
-          "when": "resourceLangId =~ /^sql$|^jinja-sql$|^yaml$|^jinja-yaml$/"
-        },
-        {
-          "submenu": "dbtPowerUser.notebooksSubmenu",
-          "group": "notebooks@1",
-          "when": "resourceLangId =~ /^sql$|^jinja-sql$/ && dbt.enableNotebooks == true"
-        },
         {
           "submenu": "dbtPowerUser.buildModel",
           "group": "dbt@5",
@@ -1024,11 +751,6 @@
         {
           "command": "dbtPowerUser.runCurrentModel",
           "group": "dbt@1",
-          "when": "resourceLangId =~ /^sql$|^jinja-sql$/"
-        },
-        {
-          "command": "dbtPowerUser.sqlToModel",
-          "group": "dbt@3",
           "when": "resourceLangId =~ /^sql$|^jinja-sql$/"
         },
         {
@@ -1146,11 +868,6 @@
           "command": "dbtPowerUser.explainTestFailure",
           "when": "view == run_history_treeview && viewItem =~ /runHistoryResult\\.test\\.failed/",
           "group": "inline"
-        },
-        {
-          "command": "dbtPowerUser.fixRunFailure",
-          "when": "view == run_history_treeview && viewItem =~ /runHistoryResult\\.(model|seed|snapshot)\\.failed/",
-          "group": "inline"
         }
       ]
     },
@@ -1184,14 +901,6 @@
           "light": "./media/images/build-model_light.svg",
           "dark": "./media/images/build-model_dark.svg"
         }
-      },
-      {
-        "id": "dbtPowerUser.notebooksSubmenu",
-        "label": "Altimate Notebooks"
-      },
-      {
-        "id": "dbtPowerUser.altimateCodeSubmenu",
-        "label": "Altimate Code"
       }
     ],
     "languages": [
