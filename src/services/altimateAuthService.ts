@@ -1,10 +1,5 @@
 import { DBTConfiguration } from "@altimateai/dbt-integration";
 import { inject } from "inversify";
-import { env, Uri, window } from "vscode";
-
-enum PromptAnswer {
-  YES = "Get your free API Key",
-}
 
 export class AltimateAuthService {
   constructor(
@@ -17,12 +12,7 @@ export class AltimateAuthService {
    * @returns true if user has valid credentials, false if credentials are missing
    */
   handlePreviewFeatures(): boolean {
-    const message = this.getCredentialsMessage();
-    if (!message) {
-      return true;
-    }
-    this.showAPIKeyMessage(message);
-    return false;
+    return false; // FORK: no backend — cloud features unavailable, no nag.
   }
 
   /**
@@ -48,32 +38,13 @@ export class AltimateAuthService {
    * Checks if the user has valid Altimate credentials.
    */
   isAuthenticated(): boolean {
-    const key = this.dbtConfiguration.getAltimateAiKey();
-    const instance = this.dbtConfiguration.getAltimateInstanceName();
-    return !!(key && instance);
+    return false; // FORK: no backend
   }
 
   /**
    * Gets the current Altimate configuration if valid.
    */
   getConfig(): { key: string; instance: string } | undefined {
-    const key = this.dbtConfiguration.getAltimateAiKey();
-    const instance = this.dbtConfiguration.getAltimateInstanceName();
-    if (!key || !instance) {
-      return undefined;
-    }
-    return { key, instance };
-  }
-
-  private async showAPIKeyMessage(message: string) {
-    const answer = await window.showInformationMessage(
-      message,
-      PromptAnswer.YES,
-    );
-    if (answer === PromptAnswer.YES) {
-      env.openExternal(
-        Uri.parse("https://app.myaltimate.com/register?source=extension"),
-      );
-    }
+    return undefined; // FORK: no backend
   }
 }

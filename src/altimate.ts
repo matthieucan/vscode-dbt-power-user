@@ -387,7 +387,7 @@ export class AltimateRequest {
   }
 
   public enabled(): boolean {
-    return !!this.altimateHttpClient.getConfig();
+    return false; // FORK: no backend — cloud features always disabled.
   }
 
   async fetchAsStream<R>(
