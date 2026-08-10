@@ -620,12 +620,6 @@
         "command": "dbtPowerUser.applyDeferConfig",
         "category": "dbt Power User",
         "title": "Apply defer configuration"
-      },
-      {
-        "command": "dbtPowerUser.explainTestFailure",
-        "title": "Explain why this test failed",
-        "category": "dbt Power User",
-        "icon": "$(sparkle)"
       }
     ],
     "keybindings": [
@@ -819,11 +813,6 @@
         {
           "command": "dbtPowerUser.goToDocumentationEditor",
           "when": "view == documentation_treeview",
-          "group": "inline"
-        },
-        {
-          "command": "dbtPowerUser.explainTestFailure",
-          "when": "view == run_history_treeview && viewItem =~ /runHistoryResult\\.test\\.failed/",
           "group": "inline"
         }
       ]

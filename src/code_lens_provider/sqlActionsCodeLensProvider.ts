@@ -199,35 +199,12 @@ export class SqlActionsCodeLensProvider
         arguments: [],
       }),
       new CodeLens(new Range(0, 0, 0, 0), {
-        title: "$(sparkle) Explain",
-        tooltip: "Explain this code with Altimate",
-        command: "dbtPowerUser.explainWithAltimate",
-        arguments: [],
-      }),
-      new CodeLens(new Range(0, 0, 0, 0), {
-        title: "$(zap) Optimize",
-        tooltip: "Optimize this SQL with Altimate",
-        command: "dbtPowerUser.optimizeWithAltimate",
-        arguments: [],
-      }),
-      new CodeLens(new Range(0, 0, 0, 0), {
         title: "$(book) Document",
         tooltip: "Add documentation or tests for this model",
         command: "dbtPowerUser.DocsEdit.focus",
         arguments: [],
       }),
     ];
-
-    if (this.changedFiles.has(document.uri.fsPath)) {
-      codeLenses.push(
-        new CodeLens(new Range(0, 0, 0, 0), {
-          title: "$(sparkle) Review",
-          tooltip: "Review code changes with Altimate",
-          command: "dbtPowerUser.reviewCodeWithAltimate",
-          arguments: [document.uri],
-        }),
-      );
-    }
 
     return codeLenses;
   }
@@ -292,17 +269,6 @@ export class SqlActionsCodeLensProvider
           }
         }
       }
-    }
-
-    if (this.changedFiles.has(document.uri.fsPath)) {
-      codeLenses.unshift(
-        new CodeLens(new Range(0, 0, 0, 0), {
-          title: "$(sparkle) Review",
-          tooltip: "Review code changes with Altimate",
-          command: "dbtPowerUser.reviewCodeWithAltimate",
-          arguments: [document.uri],
-        }),
-      );
     }
 
     return codeLenses;

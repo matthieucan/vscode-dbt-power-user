@@ -46,7 +46,6 @@ import {
   DiagnosticCollection,
   DiagnosticSeverity,
   Disposable,
-  env,
   Event,
   EventEmitter,
   languages,
@@ -516,12 +515,6 @@ export class DBTProject implements Disposable {
       this.mapSeverityToVSCode(data.severity),
     );
     diagnostic.source = "dbt Power User";
-    diagnostic.code = {
-      value: "Fix with Altimate Code",
-      target: Uri.parse(
-        `${env.uriScheme}://innoverio.vscode-dbt-power-user/troubleshoot?source=dbt&error=${encodeURIComponent(data.message)}`,
-      ),
-    };
     return diagnostic;
   }
 
