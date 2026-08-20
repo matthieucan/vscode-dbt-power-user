@@ -1,9 +1,9 @@
 {
-  "name": "vscode-dbt-power-user",
+  "name": "vscode-dbt-no-ads",
   "displayName": "Power User for dbt",
-  "description": "a.k.a. dbt power user makes vscode work seamlessly with dbt™ core and dbt™ cloud: auto-complete, preview, column lineage, AI docs generation, health checks, cost estimation etc",
+  "description": "A fork of dbt-power-user without the adware. Provides basic dbt code intelligence.",
   "icon": "media/images/dbt.png",
-  "publisher": "innoverio",
+  "publisher": "matthieucan",
   "license": "MIT",
   "homepage": "https://www.altimate.ai/vscode?utm_source=dbt-power-user&utm_medium=marketplace",
   "repository": {
